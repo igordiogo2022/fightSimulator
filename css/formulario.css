@@ -176,7 +176,7 @@ input[type="text"] {
   width: 80%;
 }
 
-.input-atributo p{
+.input-atributo label{
   width: 50%;
   text-align: left;
 }

@@ -92,7 +92,7 @@
         
         <div id="div-imgLutador">
           <label><i class="fa-solid fa-user"></i> Escolha a Foto do Lutador</label>
-          <button onclick="selecionaImagem('lutador', '1')" class="bt-lutador" id="lutador-1">
+          <button onclick="selecionaImagem('lutador', '1')" class="bt-lutador lutador-selecionado" id="lutador-1">
             <img src="img/lutadores/lutador1.png" alt="Foto Lutador">
           </button>
           <button onclick="selecionaImagem('lutador', '2')" class="bt-lutador" id="lutador-2">
@@ -123,39 +123,39 @@
         <label><i class="fa-solid fa-chart-simple"></i> Atributos do Lutador</label>
         <nav class="input-atributo">
           <i class="fa-solid fa-bomb" style="color: #d83333;"></i>
-          <p>Ataque</p>
-          <input type="number" name="" min="0" max="99" id="">
+          <label for="ataque">Ataque</label>
+          <input type="number" name="ataque" min="0" max="99" id="ataque">
         </nav>
         <nav class="input-atributo">
           <i class="fa-solid fa-dumbbell" style="color: #45ca45;"></i>
-          <p>Força</p>
-          <input type="number" name="" min="0" max="99" id="">
+          <label for="forca">Força</label>
+          <input type="number" name="forca" min="0" max="99" id="forca">
         </nav>
         <nav class="input-atributo">
           <i class="fa-solid fa-brain" style="color: #f1a20d;"></i>
-          <p>Técnica</p>
-          <input type="number" name="" min="0" max="99" id="">
+          <label for="tecnica">Técnica</label>
+          <input type="number" name="tecnica" min="0" max="99" id="tecnica">
         </nav>
         <nav class="input-atributo">
           <i class="fa-solid fa-shield-halved" style="color: #3365d1;"></i>
-          <p>Defesa</p>
-          <input type="number" name="" min="0" max="99" id="">
+          <label for="defesa">Defesa</label>
+          <input type="number" name="defesa" min="0" max="99" id="defesa">
         </nav>
         <nav class="input-atributo">
           <i class="fa-solid fa-bolt" style="color: #c04bc0;"></i>
-          <p>Velocidade</p>
-          <input type="number" name="" min="0" max="99" id="">
+          <label for="velocidade">Velocidade</label>
+          <input type="number" name="velocidade" min="0" max="99" id="velocidade">
         </nav>
         <nav class="input-atributo">
           <i class="fa-solid fa-weight-hanging" style="color: #ffffff;"></i>
-          <p>Peso</p>
-          <input type="number" name="" min="0" max="99" id="">
+          <label for="peso">Peso</label>
+          <input type="number" name="peso" min="0" max="99" id="peso">
         </nav>
       </section>
     </section>
   </main>
 
-  <button id="bt-cadastrar"><i class="fa-solid fa-check"></i> Cadastrar Lutador</button>
+  <button id="bt-cadastrar" onclick="cadastrarLutador()"><i class="fa-solid fa-check"></i> Cadastrar Lutador</button>
 
   <script src="https://kit.fontawesome.com/3802d20ec1.js" crossorigin="anonymous"></script>
   <script src="js/app.js"></script>

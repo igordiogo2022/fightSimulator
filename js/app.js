@@ -1,3 +1,13 @@
+let listaLutadores = JSON.parse(localStorage.getItem("lutadores")||"[]");
+
+function proximoId(lista){
+  if(lista.length > 0){
+    return lista[lista.length-1].id + 1;
+  }else{
+    return 1;
+  }
+}
+
 function carregarLutadores(){
   console.log("Função carregarLutadores ainda não criada.");
 }
@@ -20,6 +30,30 @@ function selecionaImagem(tipo, id){
   }
 }
 
+function obterDadosFormulario(){
+  const nome = document.querySelector("#nome").value;
+  const fundo = document.querySelector(".fundo-selecionado").id.replace("fundo-", "");
+  const lutador = document.querySelector(".lutador-selecionado").id.replace("lutador-", "");
+  const ataque = document.querySelector("#ataque").value;
+  const defesa = document.querySelector("#defesa").value;
+  const forca = document.querySelector("#forca").value;
+  const velocidade = document.querySelector("#velocidade").value;
+  const tecnica = document.querySelector("#tecnica").value;
+  const peso = document.querySelector("#peso").value;
+
+  return {nome, fundo, lutador, ataque, defesa, forca, velocidade, tecnica, peso};
+}
+
+function cadastrarLutador(){
+  const lutador = obterDadosFormulario();
+
+  const id = proximoId(listaLutadores);
+  lutador.id = id;
+
+  listaLutadores.push(lutador);
+
+  localStorage.setItem("lutadores", JSON.stringify(listaLutadores));
+}
 
 // function iniciarLuta(){
 //     lutador1 = document.querySelector("#lutador1").value;
