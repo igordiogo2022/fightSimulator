@@ -1,11 +1,162 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>a</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="shortcut icon" href="./img/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/formulario.css">
+  <link rel="stylesheet" href="css/global.css">
+  <title>Fight Simulator</title>
 </head>
 <body>
-    
+  <header>
+    <img src="img/logo.png" alt="Logo Fight Simulator" style="width: 100px;">
+    <h1>CADASTRAR LUTADOR</h1>
+    <a href="index.html"><i class="fa-solid fa-arrow-left"></i> Voltar</a>
+  </header>
+
+  <main>
+    <article class="card-lutador">
+      <div class="card-img" id="a1">
+        <img src="img/lutadores/tyson.png" alt="Lutador foto" style="width: 100%">
+      </div>
+      <p class="lutador-nome">Mike Tyson</p>
+      <table>
+        <tr>
+          <td><i class="fa-solid fa-bomb" style="color: #d83333;"></i></td>
+          <td>Ataque</td>
+          <td>99</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-shield-halved" style="color: #3365d1;"></i></td>
+          <td>Defesa</td>
+          <td>99</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-dumbbell" style="color: #45ca45;"></i></td>
+          <td>Força</td>
+          <td>99</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-bolt" style="color: #c04bc0;"></i></td>
+          <td>Velocidade</td>
+          <td>99</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-brain" style="color: #f1a20d;"></i></td>
+          <td>Técnica</td>
+          <td>99</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-weight-hanging" style="color: #ffffff;"></i></td>
+          <td>Peso</td>
+          <td>99</td>
+        </tr>
+      </table>
+    </article>
+
+    <section id="formulario">
+      <section id="secao-nome">
+        <label for="nome"><i class="fa-solid fa-pen"></i> Nome Lutador</label>
+        <input type="text" id="nome" placeholder="Digite o nome do seu lutador">
+      </section>
+
+      <section id="secao-imagens">
+        <div id="div-imgFundo">
+          <label><i class="fa-solid fa-image"></i> Escolha o Fundo da Carta</label>
+          <button>
+            <img src="img/cards_background/amarelo.jpeg" alt="Fundo Amarelo">
+          </button>
+          <button>
+            <img src="img/cards_background/azul.jpeg" alt="Fundo Azul">
+          </button>
+          <button>
+            <img src="img/cards_background/branco.jpeg" alt="Fundo Branco">
+          </button>
+          <button>
+            <img src="img/cards_background/preto.jpeg" alt="Fundo Preto">
+          </button>
+          <button>
+            <img src="img/cards_background/rosa.jpeg" alt="Fundo Rosa">
+          </button>
+          <button>
+            <img src="img/cards_background/roxo.jpeg" alt="Fundo Roxo">
+          </button>
+          <button>
+            <img src="img/cards_background/verde.jpeg" alt="Fundo Roxo">
+          </button>
+          <button>
+            <img src="img/cards_background/vermelho.jpeg" alt="Fundo Vermelho">
+          </button>
+        </div>
+        
+        <div id="div-imgLutador">
+          <label><i class="fa-solid fa-user"></i> Escolha a Foto do Lutador</label>
+          <button>
+            <img src="img/lutadores/anderson_silva-Photoroom.png" alt="Foto Lutador">
+          </button>
+          <button>
+            <img src="img/lutadores/caio_borralho-Photoroom.png" alt="Foto Lutador">
+          </button>
+          <button>
+            <img src="img/lutadores/carlos_prates.png" alt="Foto Lutador">
+          </button>
+          <button>
+            <img src="img/lutadores/mcgregor.png" alt="Foto Lutador">
+          </button>
+          <button>
+            <img src="img/lutadores/diego_lopes-Photoroom.png" alt="Foto Lutador">
+          </button>
+          <button>
+            <img src="img/lutadores/poatan-Photoroom.png" alt="Foto Lutador">
+          </button>
+          <button>
+            <img src="img/lutadores/popo-Photoroom.png" alt="Foto Lutador">
+          </button>
+          <button>
+            <img src="img/lutadores/tyson.png" alt="Foto Lutador">
+          </button>
+        </div>
+      </section>
+      
+      <section id="secao-atributos">
+        <label><i class="fa-solid fa-chart-simple"></i> Atributos do Lutador</label>
+        <nav class="input-atributo">
+          <i class="fa-solid fa-bomb" style="color: #d83333;"></i>
+          <p>Ataque</p>
+          <input type="number" name="" min="0" max="99" id="">
+        </nav>
+        <nav class="input-atributo">
+          <i class="fa-solid fa-dumbbell" style="color: #45ca45;"></i>
+          <p>Força</p>
+          <input type="number" name="" min="0" max="99" id="">
+        </nav>
+        <nav class="input-atributo">
+          <i class="fa-solid fa-brain" style="color: #f1a20d;"></i>
+          <p>Técnica</p>
+          <input type="number" name="" min="0" max="99" id="">
+        </nav>
+        <nav class="input-atributo">
+          <i class="fa-solid fa-shield-halved" style="color: #3365d1;"></i>
+          <p>Defesa</p>
+          <input type="number" name="" min="0" max="99" id="">
+        </nav>
+        <nav class="input-atributo">
+          <i class="fa-solid fa-bolt" style="color: #c04bc0;"></i>
+          <p>Velocidade</p>
+          <input type="number" name="" min="0" max="99" id="">
+        </nav>
+        <nav class="input-atributo">
+          <i class="fa-solid fa-weight-hanging" style="color: #ffffff;"></i>
+          <p>Peso</p>
+          <input type="number" name="" min="0" max="99" id="">
+        </nav>
+      </section>
+    </section>
+  </main>
+
+  <button id="bt-cadastrar"><i class="fa-solid fa-check"></i> Cadastrar Lutador</button>
+
+  <script src="https://kit.fontawesome.com/3802d20ec1.js" crossorigin="anonymous"></script>
 </body>
 </html>

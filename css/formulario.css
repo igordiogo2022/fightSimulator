@@ -1,0 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=Knewave&display=swap');
+
+body{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-image: url(../img/background.png);
+}
+
+header {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  align-items: center;
+  color: var(--cor2);
+}
+
+header h1{
+  font-family: "Knewave", cursive;
+  letter-spacing: 2px;
+  font-weight: 400;
+  font-size: 37px;
+}
+
+header a{
+  border: 0;
+  text-align: center;
+  background: linear-gradient(var(--cor3), #c78500);
+  color: var(--cor1);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 0.5% 1%;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 66vh;
+  margin: 0 5%;
+}
+
+.card-lutador{
+  display: flex;
+  width: 23%;
+  flex-direction: column;
+  align-items: center;
+  color: var(--cor5);
+  background: linear-gradient(var(--cor1) 70%, #131212);
+  border: 3px solid var(--cor4);
+  border-radius: 8px;
+  gap: 5px;
+  padding-bottom: 1%;
+  height: fit-content;
+}
+
+.lutador-nome{
+  font-family: "Roboto Condensed", sans-serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: 1px;
+  font-size: 23px;
+}
+
+.card-img{
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  background-size: cover;
+  background-position-x: center;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.card-img#a1{
+  background-image: url("../img/cards_background/vermelho.jpeg");
+}
+
+.card-lutador table{
+  font-size: 15px;
+  width: 90%;
+}
+
+#formulario {
+  display: flex;
+  flex-direction: column;
+  background-color: #07080C;
+  border: 3px solid var(--cor4);
+  border-radius: 8px;
+  width: 71%;
+  color: var(--cor5);
+  padding: 1.5%;
+  gap: 19px;
+}
+
+#formulario i{
+  color: var(--cor3);
+}
+
+#formulario label{
+  font-style: italic;
+  font-weight: 600;
+}
+
+#secao-nome{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+input[type="text"] {
+  background-color: var(--cor1);
+  border: 2.5px solid var(--cor4);
+  padding:7px;
+  border-radius: 6px;
+  color: white;
+}
+
+#secao-imagens{
+  display: flex;
+  justify-content: space-between;
+}
+
+#secao-imagens button {
+  display: flex;
+  background-color: var(--cor1);
+  border: 0;
+  width: 80px;
+  height: 80px;
+  border: 3px solid var(--cor4);
+  border-radius: 6px;
+}
+
+#secao-imagens label{
+  grid-column: 1 / -1;
+}
+
+#secao-imagens img {
+  width: 100%;
+}
+
+#div-imgFundo, #div-imgLutador{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 5px;
+  width: 48%;
+}
+
+#div-imgLutador img{
+  object-fit: cover;
+}
+
+#secao-atributos{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+#secao-atributos label{
+  grid-column: 1 / -1;
+}
+
+.input-atributo{
+  display: flex;
+  justify-content: space-between;
+  width: 80%;
+}
+
+.input-atributo p{
+  width: 50%;
+  text-align: left;
+}
+
+#bt-cadastrar {
+  margin-top: 2%;
+  border: 0;
+  text-align: center;
+  background: linear-gradient(var(--cor3), #c78500);
+  color: var(--cor1);
+  text-decoration: none;
+  border-radius: 6px;
+  padding: 0.5% 2%;
+  font-size: 18px;
+  font-weight: 600;
+}

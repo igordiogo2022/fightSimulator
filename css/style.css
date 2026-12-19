@@ -45,7 +45,10 @@ main{
   color: white;
 }
 
-#opcoes button{
+#opcoes a{
+  color: var(--cor1);
+  font-size: 15px;
+  text-decoration: none;
   border: none;
   border-radius: 6px;
   padding: 0.5% 1%;
