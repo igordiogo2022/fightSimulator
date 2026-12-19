@@ -17,10 +17,10 @@
 
   <main>
     <article class="card-lutador">
-      <div class="card-img" id="a1">
-        <img src="img/lutadores/tyson.png" alt="Lutador foto" style="width: 100%">
+      <div class="card-img">
+        <img src="img/lutadores/lutador1.png" alt="Lutador foto" style="width: 100%" id="img-lutador">
       </div>
-      <p class="lutador-nome">Mike Tyson</p>
+      <p class="lutador-nome">Nome</p>
       <table>
         <tr>
           <td><i class="fa-solid fa-bomb" style="color: #d83333;"></i></td>
@@ -64,57 +64,57 @@
       <section id="secao-imagens">
         <div id="div-imgFundo">
           <label><i class="fa-solid fa-image"></i> Escolha o Fundo da Carta</label>
-          <button>
+          <button onclick="selecionaImagem('fundo', 'amarelo')" class="bt-fundo fundo-selecionado" id="fundo-amarelo">
             <img src="img/cards_background/amarelo.jpeg" alt="Fundo Amarelo">
           </button>
-          <button>
+          <button onclick="selecionaImagem('fundo', 'azul')" class="bt-fundo" id="fundo-azul">
             <img src="img/cards_background/azul.jpeg" alt="Fundo Azul">
           </button>
-          <button>
+          <button onclick="selecionaImagem('fundo', 'branco')" class="bt-fundo" id="fundo-branco">
             <img src="img/cards_background/branco.jpeg" alt="Fundo Branco">
           </button>
-          <button>
+          <button onclick="selecionaImagem('fundo', 'preto')" class="bt-fundo" id="fundo-preto">
             <img src="img/cards_background/preto.jpeg" alt="Fundo Preto">
           </button>
-          <button>
+          <button onclick="selecionaImagem('fundo', 'rosa')" class="bt-fundo" id="fundo-rosa">
             <img src="img/cards_background/rosa.jpeg" alt="Fundo Rosa">
           </button>
-          <button>
+          <button onclick="selecionaImagem('fundo', 'roxo')" class="bt-fundo" id="fundo-roxo">
             <img src="img/cards_background/roxo.jpeg" alt="Fundo Roxo">
           </button>
-          <button>
+          <button onclick="selecionaImagem('fundo', 'verde')" class="bt-fundo" id="fundo-verde">
             <img src="img/cards_background/verde.jpeg" alt="Fundo Roxo">
           </button>
-          <button>
+          <button onclick="selecionaImagem('fundo', 'vermelho')" class="bt-fundo" id="fundo-vermelho">
             <img src="img/cards_background/vermelho.jpeg" alt="Fundo Vermelho">
           </button>
         </div>
         
         <div id="div-imgLutador">
           <label><i class="fa-solid fa-user"></i> Escolha a Foto do Lutador</label>
-          <button>
-            <img src="img/lutadores/anderson_silva-Photoroom.png" alt="Foto Lutador">
+          <button onclick="selecionaImagem('lutador', '1')" class="bt-lutador" id="lutador-1">
+            <img src="img/lutadores/lutador1.png" alt="Foto Lutador">
           </button>
-          <button>
-            <img src="img/lutadores/caio_borralho-Photoroom.png" alt="Foto Lutador">
+          <button onclick="selecionaImagem('lutador', '2')" class="bt-lutador" id="lutador-2">
+            <img src="img/lutadores/lutador2.png" alt="Foto Lutador">
           </button>
-          <button>
-            <img src="img/lutadores/carlos_prates.png" alt="Foto Lutador">
+          <button onclick="selecionaImagem('lutador', '3')" class="bt-lutador" id="lutador-3">
+            <img src="img/lutadores/lutador3.png" alt="Foto Lutador">
           </button>
-          <button>
-            <img src="img/lutadores/mcgregor.png" alt="Foto Lutador">
+          <button onclick="selecionaImagem('lutador', '4')" class="bt-lutador" id="lutador-4">
+            <img src="img/lutadores/lutador4.png" alt="Foto Lutador">
           </button>
-          <button>
-            <img src="img/lutadores/diego_lopes-Photoroom.png" alt="Foto Lutador">
+          <button onclick="selecionaImagem('lutador', '5')" class="bt-lutador" id="lutador-5">
+            <img src="img/lutadores/lutador5.png" alt="Foto Lutador">
           </button>
-          <button>
-            <img src="img/lutadores/poatan-Photoroom.png" alt="Foto Lutador">
+          <button onclick="selecionaImagem('lutador', '6')" class="bt-lutador" id="lutador-6">
+            <img src="img/lutadores/lutador6.png" alt="Foto Lutador">
           </button>
-          <button>
-            <img src="img/lutadores/popo-Photoroom.png" alt="Foto Lutador">
+          <button onclick="selecionaImagem('lutador', '7')" class="bt-lutador" id="lutador-7">
+            <img src="img/lutadores/lutador7.png" alt="Foto Lutador">
           </button>
-          <button>
-            <img src="img/lutadores/tyson.png" alt="Foto Lutador">
+          <button onclick="selecionaImagem('lutador', '8')" class="bt-lutador" id="lutador-8">
+            <img src="img/lutadores/lutador8.png" alt="Foto Lutador">
           </button>
         </div>
       </section>
@@ -158,5 +158,6 @@
   <button id="bt-cadastrar"><i class="fa-solid fa-check"></i> Cadastrar Lutador</button>
 
   <script src="https://kit.fontawesome.com/3802d20ec1.js" crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>

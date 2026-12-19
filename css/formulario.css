@@ -12,10 +12,13 @@ header {
   width: 100%;
   justify-content: space-around;
   align-items: center;
-  color: var(--cor2);
 }
 
 header h1{
+  background: linear-gradient(var(--cor2), rgb(105, 1, 1));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
   font-family: "Knewave", cursive;
   letter-spacing: 2px;
   font-weight: 400;
@@ -75,8 +78,8 @@ main {
   border-top-right-radius: 8px;
 }
 
-.card-img#a1{
-  background-image: url("../img/cards_background/vermelho.jpeg");
+.card-img{
+  background-image: url("../img/cards_background/amarelo.jpeg");
 }
 
 .card-lutador table{
@@ -124,14 +127,17 @@ input[type="text"] {
   justify-content: space-between;
 }
 
-#secao-imagens button {
+.bt-fundo, .bt-lutador{
   display: flex;
   background-color: var(--cor1);
-  border: 0;
   width: 80px;
   height: 80px;
   border: 3px solid var(--cor4);
   border-radius: 6px;
+}
+
+.fundo-selecionado, .lutador-selecionado{
+  border: 3px solid var(--cor3);
 }
 
 #secao-imagens label{
@@ -148,6 +154,7 @@ input[type="text"] {
   row-gap: 5px;
   width: 48%;
 }
+
 
 #div-imgLutador img{
   object-fit: cover;
@@ -172,6 +179,14 @@ input[type="text"] {
 .input-atributo p{
   width: 50%;
   text-align: left;
+}
+
+.input-atributo input{
+  background-color: var(--cor1);
+  border: 2px solid var(--cor4);
+  border-radius: 6px; 
+  color: white;
+  padding-left: 3%;
 }
 
 #bt-cadastrar {
