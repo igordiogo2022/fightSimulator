@@ -9,7 +9,51 @@ function proximoId(lista){
 }
 
 function carregarLutadores(){
-  console.log("Função carregarLutadores ainda não criada.");
+  let conteudo = "";
+
+  for (lutador of listaLutadores){
+    conteudo += `<article class="card-lutador">
+      <div class="card-img" style="background-image: url('../img/cards_background/${lutador.fundo}.jpeg');">
+        <img src="/img/lutadores/lutador${lutador.lutador}.png" alt="${lutador.nome} foto" style="width: 100%">
+      </div>
+      <p class="lutador-nome">${lutador.nome}</p>
+      <table>
+        <tr>
+          <td><i class="fa-solid fa-bomb" style="color: #d83333;"></i></td>
+          <td>Ataque</td>
+          <td>${lutador.ataque}</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-shield-halved" style="color: #3365d1;"></i></td>
+          <td>Defesa</td>
+          <td>${lutador.defesa}</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-dumbbell" style="color: #45ca45;"></i></td>
+          <td>Força</td>
+          <td>${lutador.forca}</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-bolt" style="color: #c04bc0;"></i></td>
+          <td>Velocidade</td>
+          <td>${lutador.velocidade}</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-brain" style="color: #f1a20d;"></i></td>
+          <td>Técnica</td>
+          <td>${lutador.tecnica}</td>
+        </tr>
+        <tr>
+          <td><i class="fa-solid fa-weight-hanging" style="color: #ffffff;"></i></td>
+          <td>Peso</td>
+          <td>${lutador.peso}</td>
+        </tr>
+      </table>
+    </article>`;
+  }
+
+  const main = document.querySelector("main");
+  main.innerHTML += conteudo;
 }
 
 function selecionaImagem(tipo, id){
@@ -53,6 +97,8 @@ function cadastrarLutador(){
   listaLutadores.push(lutador);
 
   localStorage.setItem("lutadores", JSON.stringify(listaLutadores));
+
+  window.location.href = "index.html";
 }
 
 // function iniciarLuta(){

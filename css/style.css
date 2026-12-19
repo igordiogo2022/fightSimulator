@@ -74,6 +74,7 @@ main{
   border-radius: 8px;
   gap: 5px;
   padding-bottom: 2%;
+  cursor: pointer;
 }
 
 .card-lutador:hover{
@@ -98,31 +99,6 @@ main{
   background-position-x: center;
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
-}
-
-.card-img#a1{
-  background-image: url("../img/cards_background/vermelho.jpeg");
-}
-.card-img#a2{
-  background-image: url("../img/cards_background/azul.jpeg");
-}
-.card-img#a3{
-  background-image: url("../img/cards_background/branco.jpeg");
-}
-.card-img#a4{
-  background-image: url("../img/cards_background/preto.jpeg");
-}
-.card-img#a5{
-  background-image: url("../img/cards_background/rosa.jpeg");
-}
-.card-img#a6{
-  background-image: url("../img/cards_background/roxo.jpeg");
-}
-.card-img#a7{
-  background-image: url("../img/cards_background/amarelo.jpeg");
-}
-.card-img#a8{
-  background-image: url("../img/cards_background/verde.jpeg");
 }
 
 .card-lutador table{
