@@ -1,5 +1,6 @@
 let listaLutadores = JSON.parse(localStorage.getItem("lutadores")||"[]");
 
+// obtém o proximo id de uma lista
 function proximoId(lista){
   if(lista.length > 0){
     return lista[lista.length-1].id + 1;
@@ -8,13 +9,39 @@ function proximoId(lista){
   }
 }
 
+// abre uma janela modal
+function abrirJanela(idJanela){
+  const body = document.querySelector("body");
+  const modal = document.querySelector("#modal");
+  const janela = document.querySelector(idJanela);
+
+  modal.style.display = "flex";
+  janela.style.display = "flex";
+
+  window.scrollTo({top: 0});
+  body.style.overflow = "hidden";
+}
+
+function fecharJanela(idJanela){
+  const body = document.querySelector("body");
+  const modal = document.querySelector("#modal");
+  const janela = document.querySelector(idJanela);
+  
+  modal.style.display = "none";
+  janela.style.display = "none";
+  
+  window.scrollTo({top: 0});
+  body.style.overflow = "auto";
+}
+
+// carrega os cards jogadores da index.html
 function carregarLutadores(){
   let conteudo = "";
 
   for (lutador of listaLutadores){
-    conteudo += `<article class="card-lutador">
+    conteudo += `<article class="card-lutador" onclick="exibirDetalhes(${lutador.id})">
       <div class="card-img" style="background-image: url('../img/cards_background/${lutador.fundo}.jpeg');">
-        <img src="/img/lutadores/lutador${lutador.lutador}.png" alt="${lutador.nome} foto" style="width: 100%">
+        <img src="/img/lutadores/lutador${lutador.imagem}.png" alt="${lutador.nome} foto" style="width: 100%">
       </div>
       <p class="lutador-nome">${lutador.nome}</p>
       <table>
@@ -56,6 +83,22 @@ function carregarLutadores(){
   main.innerHTML += conteudo;
 }
 
+function exibirDetalhes(id){
+  abrirJanela("#janela-detalhes-lutador");
+
+  const lutador = listaLutadores.find((lutador) => lutador.id == id);
+
+  document.querySelector("#detalhes-nome").textContent = lutador.nome;
+  document.querySelector("#detalhes-fundo").style.backgroundImage = `url(../img/cards_background/${lutador.fundo}.jpeg)`;
+  document.querySelector("#detalhes-imagem").src = `/img/lutadores/lutador${lutador.imagem}.png`;
+  document.querySelector("#detalhes-ataque").textContent = lutador.ataque;
+  document.querySelector("#detalhes-defesa").textContent = lutador.defesa;
+  document.querySelector("#detalhes-forca").textContent = lutador.forca;
+  document.querySelector("#detalhes-velocidade").textContent = lutador.velocidade;
+  document.querySelector("#detalhes-tecnica").textContent = lutador.tecnica;
+  document.querySelector("#detalhes-peso").textContent = lutador.peso;
+}
+
 function selecionaImagem(tipo, id){
   const listaBotoes = document.querySelectorAll(".bt-"+tipo);
   for (botao of listaBotoes){
@@ -77,7 +120,7 @@ function selecionaImagem(tipo, id){
 function obterDadosFormulario(){
   const nome = document.querySelector("#nome").value;
   const fundo = document.querySelector(".fundo-selecionado").id.replace("fundo-", "");
-  const lutador = document.querySelector(".lutador-selecionado").id.replace("lutador-", "");
+  const imagem = document.querySelector(".lutador-selecionado").id.replace("lutador-", "");
   const ataque = document.querySelector("#ataque").value;
   const defesa = document.querySelector("#defesa").value;
   const forca = document.querySelector("#forca").value;
@@ -85,7 +128,7 @@ function obterDadosFormulario(){
   const tecnica = document.querySelector("#tecnica").value;
   const peso = document.querySelector("#peso").value;
 
-  return {nome, fundo, lutador, ataque, defesa, forca, velocidade, tecnica, peso};
+  return {nome, fundo, imagem, ataque, defesa, forca, velocidade, tecnica, peso};
 }
 
 function cadastrarLutador(){

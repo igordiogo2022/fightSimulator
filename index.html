@@ -30,6 +30,60 @@
   <main>
   </main>
 
+  <section id="modal">
+    <div class="janela-modal" id="janela-detalhes-lutador">
+      <button id="bt-fechar-janela" onclick="fecharJanela('#janela-detalhes-lutador')"><i class="fa-solid fa-x"></i></button>
+      <h1 id="detalhes-nome">Nome Lutador</h1>
+      <div id="div-img-atributos">
+        <div class="card-img" id="detalhes-fundo" style="background-image: url('../img/cards_background/amarelo.jpeg');">
+          <img src="/img/lutadores/lutador1.png" alt="Lutador foto" id="detalhes-imagem" style="width: 100%">
+        </div>
+        
+        <div id="div-atributos">
+          <div class="div-atributo">
+            <i class="fa-solid fa-bomb" style="color: #d83333;"></i>
+            <p class="atributo-nome">Ataque</p>
+            <p id="detalhes-ataque">99</p>
+          </div>
+
+          <div class="div-atributo">
+            <i class="fa-solid fa-shield-halved" style="color: #3365d1;"></i>
+            <p class="atributo-nome">Defesa</p>
+            <p id="detalhes-defesa">99</p>
+          </div>
+
+          <div class="div-atributo">
+            <i class="fa-solid fa-dumbbell" style="color: #45ca45;"></i>
+            <p class="atributo-nome">Força</p>
+            <p id="detalhes-forca">99</p>
+          </div>
+
+          <div class="div-atributo">
+            <i class="fa-solid fa-bolt" style="color: #c04bc0;"></i>
+            <p class="atributo-nome">Velocidade</p>
+            <p id="detalhes-velocidade">99</p>
+          </div>
+
+          <div class="div-atributo">
+            <i class="fa-solid fa-brain" style="color: #f1a20d;"></i>
+            <p class="atributo-nome">Técnica</p>
+            <p id="detalhes-tecnica">99</p>
+          </div>
+
+          <div class="div-atributo">
+            <i class="fa-solid fa-weight-hanging" style="color: #ffffff;"></i>
+            <p class="atributo-nome">Peso</p>
+            <p id="detalhes-peso">99</p>
+          </div>
+        </div>
+      </div>
+      <div id="div-botoes">
+        <button class="bt-editar"><i class="fa-solid fa-pen"></i> Editar</button>
+        <button class="bt-deletar"><i class="fa-solid fa-trash"></i> Deletar</button>
+      </div>
+    </div>
+  </section>
+
   <script src="https://kit.fontawesome.com/3802d20ec1.js" crossorigin="anonymous"></script>
   <script src="js/app.js"></script>
 </body>
