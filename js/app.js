@@ -99,7 +99,20 @@ function exibirDetalhes(id){
   document.querySelector("#detalhes-peso").textContent = lutador.peso;
 }
 
-function selecionaImagem(tipo, id){
+function atualizarNome(){
+  let nome = document.querySelector("#nome").value;
+  const nomeCard = document.querySelector(".lutador-nome");
+
+  console.log(nome);
+  
+  if(nome.trim() == ""){
+    nome = "Nome";
+  }
+
+  nomeCard.textContent = nome;
+}
+
+function atualizarImagem(tipo, id){
   const listaBotoes = document.querySelectorAll(".bt-"+tipo);
   for (botao of listaBotoes){
     botao.classList.remove(tipo+"-selecionado");
@@ -115,6 +128,13 @@ function selecionaImagem(tipo, id){
     imagem = document.querySelector("#img-lutador");
     imagem.src = "img/lutadores/lutador"+id+".png";
   }
+}
+
+function atualizarAtributo(atributo){
+  const atributoValor = document.querySelector("#"+atributo).value;
+  const atributoCard = document.querySelector("#card-"+atributo);
+
+  atributoCard.textContent = atributoValor;
 }
 
 function obterDadosFormulario(){
