@@ -97,13 +97,51 @@ function exibirDetalhes(id){
   document.querySelector("#detalhes-velocidade").textContent = lutador.velocidade;
   document.querySelector("#detalhes-tecnica").textContent = lutador.tecnica;
   document.querySelector("#detalhes-peso").textContent = lutador.peso;
+  document.querySelector(".bt-editar").href = `formulario.html?editar=true&id=${lutador.id}`;
+}
+
+function carregarDadosFormulario(){
+  const parametros = new URLSearchParams(window.location.search);
+
+  const editar = parametros.get("editar");
+  
+  const btConfirmar = document.querySelector("#bt-confirmar");
+
+  if(editar != "true"){
+    btConfirmar.onclick = () => cadastrarLutador();
+    btConfirmar.innerHTML = "<i class='fa-solid fa-check'></i> Cadastrar Lutador";
+  }else {
+    const id = parametros.get("id");
+    const lutador = listaLutadores.find((lutador) => lutador.id == id);
+
+    document.querySelector("#nome").value = lutador.nome;
+    atualizarNome()
+
+    atualizarImagem("fundo", lutador.fundo);
+    atualizarImagem("lutador", lutador.imagem);
+
+    ataque = document.querySelector("#ataque").value  = lutador.ataque;
+    defesa = document.querySelector("#defesa").value = lutador.defesa;
+    forca = document.querySelector("#forca").value = lutador.forca;
+    velocidade = document.querySelector("#velocidade").value = lutador.velocidade;
+    tecnica = document.querySelector("#tecnica").value = lutador.tecnica;
+    peso = document.querySelector("#peso").value = lutador.peso;
+
+    atualizarAtributo("ataque");
+    atualizarAtributo("defesa");
+    atualizarAtributo("forca");
+    atualizarAtributo("velocidade");
+    atualizarAtributo("tecnica");
+    atualizarAtributo("peso");
+    
+    btConfirmar.onclick = () => editarLutador(lutador.id);
+    btConfirmar.innerHTML = "<i class='fa-solid fa-check'></i> Editar Lutador";
+  }
 }
 
 function atualizarNome(){
   let nome = document.querySelector("#nome").value;
   const nomeCard = document.querySelector(".lutador-nome");
-
-  console.log(nome);
   
   if(nome.trim() == ""){
     nome = "Nome";
@@ -113,7 +151,7 @@ function atualizarNome(){
 }
 
 function atualizarImagem(tipo, id){
-  const listaBotoes = document.querySelectorAll(".bt-"+tipo);
+  const listaBotoes = document.querySelectorAll(`.${tipo}-selecionado`);
   for (botao of listaBotoes){
     botao.classList.remove(tipo+"-selecionado");
   }
@@ -160,7 +198,26 @@ function cadastrarLutador(){
   listaLutadores.push(lutador);
 
   localStorage.setItem("lutadores", JSON.stringify(listaLutadores));
+  
+  window.location.href = "index.html";
+}
 
+function editarLutador(id){
+  const lutadorNovo = obterDadosFormulario();
+  const lutadorAntigo = listaLutadores.find((lutador) => lutador.id == id);
+  
+  lutadorAntigo.nome = lutadorNovo.nome;
+  lutadorAntigo.fundo = lutadorNovo.fundo;
+  lutadorAntigo.imagem = lutadorNovo.imagem;
+  lutadorAntigo.ataque = lutadorNovo.ataque;
+  lutadorAntigo.defesa = lutadorNovo.defesa;
+  lutadorAntigo.forca = lutadorNovo.forca;
+  lutadorAntigo.velocidade = lutadorNovo.velocidade;
+  lutadorAntigo.tecnica = lutadorNovo.tecnica;
+  lutadorAntigo.peso = lutadorNovo.peso;
+  
+  localStorage.setItem("lutadores", JSON.stringify(listaLutadores));
+  
   window.location.href = "index.html";
 }
 

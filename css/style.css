@@ -210,12 +210,13 @@ main{
   justify-content: space-around;
 }
 
-#div-botoes button{
+#div-botoes button, #div-botoes a{
   font-size: 17px;
   border: none;
   border-radius: 6px;
   padding: 0.5% 6%;
   font-weight: 500;
+  text-decoration: none;
 }
 
 .bt-editar{
