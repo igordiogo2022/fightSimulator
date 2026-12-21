@@ -83,6 +83,7 @@ function carregarLutadores(){
   main.innerHTML += conteudo;
 }
 
+// exibe um janela com os detalhes do lutador selecionado
 function exibirDetalhes(id){
   abrirJanela("#janela-detalhes-lutador");
 
@@ -98,8 +99,10 @@ function exibirDetalhes(id){
   document.querySelector("#detalhes-tecnica").textContent = lutador.tecnica;
   document.querySelector("#detalhes-peso").textContent = lutador.peso;
   document.querySelector(".bt-editar").href = `formulario.html?editar=true&id=${lutador.id}`;
+  document.querySelector(".bt-deletar").onclick = () => deletarLutador(lutador.id); 
 }
 
+// carrega os dados do lutador em caso de edição
 function carregarDadosFormulario(){
   const parametros = new URLSearchParams(window.location.search);
 
@@ -139,6 +142,7 @@ function carregarDadosFormulario(){
   }
 }
 
+// ----- funções que atualizam o card do formulário ----- // 
 function atualizarNome(){
   let nome = document.querySelector("#nome").value;
   const nomeCard = document.querySelector(".lutador-nome");
@@ -215,6 +219,14 @@ function editarLutador(id){
   lutadorAntigo.velocidade = lutadorNovo.velocidade;
   lutadorAntigo.tecnica = lutadorNovo.tecnica;
   lutadorAntigo.peso = lutadorNovo.peso;
+  
+  localStorage.setItem("lutadores", JSON.stringify(listaLutadores));
+  
+  window.location.href = "index.html";
+}
+
+function deletarLutador(id){
+  listaLutadores = listaLutadores.filter((lutador) => lutador.id != id);
   
   localStorage.setItem("lutadores", JSON.stringify(listaLutadores));
   
