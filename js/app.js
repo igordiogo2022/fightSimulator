@@ -180,21 +180,36 @@ function atualizarAtributo(atributo){
 }
 
 function obterDadosFormulario(){
-  const nome = document.querySelector("#nome").value;
+  const nome = document.querySelector("#nome").value.trim();
   const fundo = document.querySelector(".fundo-selecionado").id.replace("fundo-", "");
   const imagem = document.querySelector(".lutador-selecionado").id.replace("lutador-", "");
-  const ataque = document.querySelector("#ataque").value;
-  const defesa = document.querySelector("#defesa").value;
-  const forca = document.querySelector("#forca").value;
-  const velocidade = document.querySelector("#velocidade").value;
-  const tecnica = document.querySelector("#tecnica").value;
-  const peso = document.querySelector("#peso").value;
+  const ataque = Number(document.querySelector("#ataque").value);
+  const defesa = Number(document.querySelector("#defesa").value);
+  const forca = Number(document.querySelector("#forca").value);
+  const velocidade = Number(document.querySelector("#velocidade").value);
+  const tecnica = Number(document.querySelector("#tecnica").value);
+  const peso = Number(document.querySelector("#peso").value);
+
+  const temCamposVazios = 
+    !nome || !fundo || !imagem ||
+    !document.querySelector("#ataque").value ||
+    !document.querySelector("#defesa").value ||
+    !document.querySelector("#forca").value ||
+    !document.querySelector("#velocidade").value ||
+    !document.querySelector("#tecnica").value ||
+    !document.querySelector("#peso").value;
+
+  if (temCamposVazios) {
+    alert("Não deixe campos vazios, tente novamente.");
+    return null;
+  }
 
   return {nome, fundo, imagem, ataque, defesa, forca, velocidade, tecnica, peso};
 }
 
 function cadastrarLutador(){
-  const lutador = obterDadosFormulario();
+  let lutador = obterDadosFormulario();
+  if (!lutador) return;
 
   const id = proximoId(listaLutadores);
   lutador.id = id;
@@ -207,7 +222,9 @@ function cadastrarLutador(){
 }
 
 function editarLutador(id){
-  const lutadorNovo = obterDadosFormulario();
+  let lutadorNovo = obterDadosFormulario();
+  if (!lutadorNovo) return;
+
   const lutadorAntigo = listaLutadores.find((lutador) => lutador.id == id);
   
   lutadorAntigo.nome = lutadorNovo.nome;
