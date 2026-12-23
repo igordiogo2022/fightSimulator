@@ -250,6 +250,12 @@ function deletarLutador(id){
   window.location.href = "index.html";
 }
 
+function iniciarLuta(){
+  document.querySelector("header").style.display = "flex";
+
+  document.querySelector("menu").style.display = "none";
+}
+
 // function iniciarLuta(){
 //     lutador1 = document.querySelector("#lutador1").value;
 //     lutador2 = document.querySelector("#lutador2").value;

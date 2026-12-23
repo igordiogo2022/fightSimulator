@@ -76,9 +76,6 @@ main {
   background-position-x: center;
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
-}
-
-.card-img{
   background-image: url("../img/cards_background/amarelo.jpeg");
 }
 

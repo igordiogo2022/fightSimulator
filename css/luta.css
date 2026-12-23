@@ -1,3 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+
 body{
   background-image: url(../img/background_luta.jpeg);
+  width: 100%;
+}
+
+header {
+  display: none;
+  width: 100%;
+  margin: 1% 0;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.lutador-card {
+  display: flex;
+  align-items: center;
+  border: 4px solid black;
+  gap: 15px;
+  padding: 1%;
+  background: linear-gradient(var(--cor2), #880202);
+  box-shadow: 6px 5px 0 var(--cor1);
+}
+
+#card-lutador2 {
+  justify-content: end;
+  background: linear-gradient(var(--cor3), #a16c00);
+}
+
+.div-img-lutador {
+  display: flex;
+  width: 27%;
+  height: 12vh;
+  border: 2px solid var(--cor1);
+}
+
+.div-img-lutador img{
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-nome {
+  color: var(--cor5);
+  font-family: "Oswald", sans-serif;
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 900;
+  -webkit-text-stroke: 1px #000000; /* espessura e cor */
+  -webkit-text-fill-color: #ffffff; /* opcional, força o preenchimento */
+}
+
+.card-vida {
+  font-weight: 500;
+}
+
+#card-lutador2 progress{
+  transform: scaleX(-1);
+}
+
+#header-centro {
+  width: 18%;
+  text-align: center;
+}
+
+#titulo {
+  color: var(--cor3);
+  font-family: "Oswald", sans-serif;
+  font-style: italic;
+  font-size: 26px;
+  font-weight: 900;
+  -webkit-text-stroke: 1px #000000; /* espessura e cor */
+  -webkit-text-fill-color: var(--cor3); /* opcional, força o preenchimento */
+}
+
+#timer {
+  display: flex;
+  justify-content: center;
+  background-color: var(--cor5);
+  border: 4px solid black;
+  gap: 15px;
+  padding: 1%;
+  box-shadow: 6px 5px 0 var(--cor1);
+
+  font-family: "Oswald", sans-serif;
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+menu { 
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  position: fixed;
+  bottom: 0;
+  background-image: url("/img/background_menu.png");
+  background-size: cover;
+  background-position: 0;
+  width: 100%;
+  padding: 5% 0 2%;
+  gap: 20px;
+  color: var(--cor5);
+  box-shadow: -20px -30px 30px black;
+}
+
+menu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background: linear-gradient(
+      to bottom,
+      #000000,
+      #00000000
+    );
+    pointer-events: none;
+    z-index: 1;
+}
+
+.configuracoes-luta {
+  display: flex;
+  justify-content: space-around;
+  width: 80%;
+  padding-bottom: 1%;
+  border-bottom: 1px solid var(--cor5);
+}
+
+.selecao-lutador label, #label-velocidade{
+  font-family: "Roboto Condensed", sans-serif;
+  font-style: italic;
+  font-size: 26px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  padding-bottom: 3%;
+}
+
+fieldset {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.opcoes-velocidade label{
+  padding: 0 20px 0 5px;
+}
+
+.acoes-luta {
+  display: flex;
+  justify-content: space-around;
+  width: 80%;
+}
+
+select {
+  background-color: var(--cor5);
+  color: black;
+  border: 1px solid black;
+  border-radius: 6px;
+  padding: 1% 10%;
+  font-weight: 600;
+}
+
+option {
+  background-color: var(--cor1);
+  color: var(--cor5);
+}
+
+#bt-voltar, #bt-iniciar{
+  border: 0;
+  border-radius: 6px;
+  color: var(--cor5);
+  padding: 0.7% 4%;
+  cursor: pointer;
+  font-family: "Roboto Condensed", sans-serif;
+  font-style: italic;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 2px 2px 0px black;
+  letter-spacing: 1px;
+}
+
+#bt-voltar {
+  background: linear-gradient(var(--cor3), #a16c00);
+}
+
+#bt-iniciar {
+  background: linear-gradient(var(--cor2), #880202);
+}
+
+#bt-iniciar i{
+  padding-left: 5px;
 }

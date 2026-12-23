@@ -9,6 +9,86 @@
   <title>Fight Simulador</title>
 </head>
 <body>
+  <header>
+    <article class="lutador-card" id="card-lutador1">
+      <div class="div-img-lutador">
+        <img src="img/lutadores/lutador1.png">
+      </div>
+      <div>
+        <p class="card-nome">IGOR</p>
+        <p class="card-vida">VIDA: 100%</p>
+        <progress max="100" value="90"></progress>
+      </div>
+    </article>
     
+    <div id="header-centro">
+      <p id="titulo">FIGHT SIMULATOR</p>
+      <div id="timer">
+        <p>Round 1</p>
+        <div style="background-color: black; width: 2px;"></div>
+        <p>02:00</p>
+      </div>
+    </div>
+
+    <article class="lutador-card" id="card-lutador2">
+      <div>
+        <p class="card-nome">NOME</p>
+        <p class="card-vida">VIDA: 100%</p>
+        <progress max="100" value="90"></progress>
+      </div>
+      <div class="div-img-lutador">
+        <img src="img/lutadores/lutador1.png">
+      </div>
+    </article>
+  </header>
+  
+  <menu>
+    <div class="configuracoes-luta">
+
+      <fieldset class="selecao-lutador">
+        <label for="lutador1">Lutador 1</label>
+        <select name="lutador1" id="lutador1" required>
+          <option value="" selected disabled>Selecione Lutador</option>
+          <option value="1">Igor014</option>
+          <option value="2">Bezzy</option>
+          <option value="3">KDZ7</option>
+        </select>
+      </fieldset>
+
+      <fieldset class="selecao-velocidade">
+        <label id="label-velocidade">Velocidade da animação</label>
+
+        <div class="opcoes-velocidade">
+          <input type="radio" name="velocidade" id="vel05" value="0.5">
+          <label for="vel05">0.5x</label>
+
+          <input type="radio" name="velocidade" id="vel1" value="1" checked>
+          <label for="vel1">1x</label>
+
+          <input type="radio" name="velocidade" id="vel2" value="2">
+          <label for="vel2">2x</label>
+
+          <input type="radio" name="velocidade" id="vel4" value="4">
+          <label for="vel4">4x</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="selecao-lutador">
+        <label for="lutador2">Lutador 2</label>
+        <select name="lutador2" id="lutador2" required>
+          <option value="" selected disabled>Selecione Lutador</option>
+        </select>
+      </fieldset>
+    </div>
+
+    <nav class="acoes-luta">
+      <a href="index.html" id="bt-voltar"><i class="fa-solid fa-house"></i> Home</a>
+
+      <button id="bt-iniciar" onclick="iniciarLuta()">Iniciar luta <i class="fa-solid fa-play"></i></button>
+    </nav>
+  </menu>
+
+  <script src="https://kit.fontawesome.com/3802d20ec1.js" crossorigin="anonymous"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
