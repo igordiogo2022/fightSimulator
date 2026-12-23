@@ -289,61 +289,151 @@ function iniciarLuta(){
 
   prepararPlacar(lutador1, lutador2);
 
-  registro = simularLuta(lutador1, lutador2);
+  testesBalanceamento(10, lutador1, lutador2);
 
-  for(evento of registro){
-    console.log(evento);
-  }
+  // registro = simularLuta(lutador1, lutador2);
+
+  // for(evento of registro){
+  //   console.log(`${evento[0]} - ${evento[1]} - ${evento[2]} - ${evento[3]} - ${evento[4]} - ${evento[5]}`);
+  // }
 }
 
 
 function simularLuta(lutador1, lutador2){
-    xEvento = 12;
-    xLutador1 = 50;
-    xLutador2 = 50;
+  let xEvento = 50;
+  let xEventoLutador1 = calcularChance(lutador1.ataque, lutador2.ataque, 0.3); 
 
-    let registro = []
-    for(let i=0; i<3; i++){
-        round = i+1
-        
-        for(let segundos=0; segundos<120; segundos++){
-            valorAleatorio1 = Math.random() * 100;
-            
-            if(valorAleatorio1 < xEvento){
-                tipoGolpe = sortearTipoGolpe();
-                lutadorGolpe = sortearLutadorGolpe(xLutador1);
-                registro.push(["round "+round, segundos, tipoGolpe, "lutador"+lutadorGolpe]);
-            }
+  let registro = []
+  for(let i=0; i<3; i++){
+    round = i+1
+    
+    for(let segundos=1; segundos<120; segundos++){
+      valorAleatorio1 = Math.random() * 100;
+      
+      if(valorAleatorio1 < xEvento){
+        let [lutadorAtacando, lutadorDefendendo] = sortearLutador(xEventoLutador1, lutador1, lutador2);
+        tipoGolpe = sortearTipoGolpe();
+
+        xAcertoGolpe = calcularChance(lutadorAtacando.tecnica, lutadorDefendendo.velocidade, 0.3);
+
+        acertouGolpe = sortearAcertoGolpe(xAcertoGolpe);
+
+        if(acertouGolpe){
+          danoGolpe = (calcularDanoGolpe(
+            tipoGolpe,
+            lutadorAtacando.forca, 
+            lutadorAtacando.peso, 
+            lutadorDefendendo.peso, 
+            lutadorDefendendo.defesa)).toFixed(2);
+        }else{
+          danoGolpe = 0;
         }
-    }
 
-    return registro;
+        registro.push({
+          round, 
+          segundos, 
+          tipoGolpe, 
+          lutadorAtacando, 
+          acertouGolpe, 
+          dano: danoGolpe});
+      }
+    }
+  }
+
+  return registro;
 }
 
-function sortearTipoGolpe(){
-    valorAleatorio = Math.random() * 100;
+function calcularChance(atributo1, atributo2, K) {
+  const diferenca = atributo1 - atributo2;
 
-    xSoco = 50;
-    xChute = xSoco + 44;
-    xZuera = xChute + 3;
+  let x = 50 + diferenca * K;
 
-    if(valorAleatorio < xSoco){
-        return "soco";
-    }else if(valorAleatorio < xChute){
-        return "chute";
-    }else if(valorAleatorio < xZuera){
-        return "zuera";
-    }else{
-        return "especial";
-    }
+  return (x);
 }
 
-function sortearLutadorGolpe(xLutador1){
-    valorAleatorio = Math.random() * 100;
+function sortearLutador(xLutador1, lutador1, lutador2) {
+  valorAleatorio = Math.random() * 100;
 
-    if(valorAleatorio < xLutador1){
-        return 1;
-    }else{
-        return 2;
-    }
+  if(valorAleatorio < xLutador1){
+    return [lutador1, lutador2];
+  }else{
+    return [lutador2, lutador1];
+  }
+}
+
+function sortearTipoGolpe() {
+  valorAleatorio = Math.random() * 100;
+
+  xSoco = 78.94;
+  xChute = xSoco + 17.54;
+  xEspecial = xChute + 3.51;
+
+  if(valorAleatorio < xSoco){
+    return "soco";
+  }else if(valorAleatorio < xChute){
+    return "chute";
+  }else if(valorAleatorio < xEspecial){
+    return "especial";
+  }else{
+    return "zuera";
+  }
+}
+
+function sortearAcertoGolpe(xAcertoGolpe) {
+  valorAleatorio = Math.random() * 100;
+
+  if(valorAleatorio < xAcertoGolpe){
+    return true;
+  }else{
+    return false;
+  }
+}
+
+function calcularDanoGolpe(golpe, forca, pesoAtacante, pesoDefensor, defesa){
+  let forcaDoGolpe = forca * 0.5 + pesoAtacante * 0.5;
+  let resistencia = defesa * 0.5 + pesoDefensor * 0.5;
+
+  let diferenca = (forcaDoGolpe - resistencia) * 0.05;
+
+  let multiplicadorDano = Math.max(0.7, Math.min(1.3, 1 + diferenca * 0.2));
+
+  // console.log(diferenca, multiplicadorDano);
+
+  if(golpe == "soco"){
+    return 1 * multiplicadorDano;
+  }else if(golpe == "chute"){
+    return 3 * multiplicadorDano;
+  }else if(golpe == "especial"){
+    return 10 * multiplicadorDano;
+  }else {
+    return 30;
+  }
+}
+
+function testesBalanceamento(qtdTestes, lutador1, lutador2){
+  for(let i = 0;i<qtdTestes;i++){
+    registro = simularLuta(lutador1, lutador2);
+
+    qtdEventos = registro.length;
+    qtdGolpes1 = registro.filter((evento) => evento.lutadorAtacando == lutador1).length;
+    qtdGolpes2 = registro.filter((evento) => evento.lutadorAtacando == lutador2).length;
+    qtdGolpesCorretos1 = registro.filter((evento) => evento.lutadorAtacando == lutador1 && evento.acertouGolpe==true).length;
+    qtdGolpesCorretos2 = registro.filter((evento) => evento.lutadorAtacando == lutador2 && evento.acertouGolpe==true).length;
+    danoSofrido1 = registro
+    .filter((evento) => evento.lutadorAtacando == lutador2 && evento.acertouGolpe==true)
+    .reduce((total, evento) => total + Number(evento.dano), 0);
+    danoSofrido2 = registro
+    .filter((evento) => evento.lutadorAtacando == lutador1 && evento.acertouGolpe==true)
+    .reduce((total, evento) => total + Number(evento.dano), 0);
+
+    console.log("Teste ", i+1);
+    console.log("Qtd golpes na luta: ", qtdEventos);
+    console.log("Qtd golpes lutador 1: ", qtdGolpes1);
+    console.log("Qtd golpes lutador 2: ", qtdGolpes2);
+    console.log("Qtd golpes corretos lutador 1: ", qtdGolpesCorretos1);
+    console.log("Qtd golpes corretos lutador 2: ", qtdGolpesCorretos2);
+    console.log("Dano sofrido lutador 1: ", danoSofrido1);
+    console.log("Dano sofrido lutador 2: ", danoSofrido2);
+    console.log("------------------------------------------------");
+  }
 }
