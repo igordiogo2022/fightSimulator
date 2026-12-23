@@ -8,14 +8,14 @@
   <link rel="stylesheet" href="css/global.css">
   <title>Fight Simulador</title>
 </head>
-<body>
+<body onload="carregarPaginaLuta()">
   <header>
     <article class="lutador-card" id="card-lutador1">
       <div class="div-img-lutador">
         <img src="img/lutadores/lutador1.png">
       </div>
       <div>
-        <p class="card-nome">IGOR</p>
+        <p class="card-nome">LUTADOR 1</p>
         <p class="card-vida">VIDA: 100%</p>
         <progress max="100" value="90"></progress>
       </div>
@@ -32,9 +32,9 @@
 
     <article class="lutador-card" id="card-lutador2">
       <div>
-        <p class="card-nome">NOME</p>
+        <p class="card-nome">LUTADOR 2</p>
         <p class="card-vida">VIDA: 100%</p>
-        <progress max="100" value="90"></progress>
+        <progress max="100" value="99"></progress>
       </div>
       <div class="div-img-lutador">
         <img src="img/lutadores/lutador1.png">
@@ -49,9 +49,6 @@
         <label for="lutador1">Lutador 1</label>
         <select name="lutador1" id="lutador1" required>
           <option value="" selected disabled>Selecione Lutador</option>
-          <option value="1">Igor014</option>
-          <option value="2">Bezzy</option>
-          <option value="3">KDZ7</option>
         </select>
       </fieldset>
 

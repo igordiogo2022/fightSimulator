@@ -42,6 +42,7 @@ header {
 }
 
 .card-nome {
+  text-transform: uppercase;
   color: var(--cor5);
   font-family: "Oswald", sans-serif;
   font-style: italic;
@@ -53,6 +54,20 @@ header {
 
 .card-vida {
   font-weight: 500;
+}
+
+progress {
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: #e5e7eb;
+}
+
+progress::-webkit-progress-value {
+  background: var(--cor6);
+  transition: inline-size 0.3s ease;
 }
 
 #card-lutador2 progress{

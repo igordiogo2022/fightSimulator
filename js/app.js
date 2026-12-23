@@ -34,6 +34,18 @@ function fecharJanela(idJanela){
   body.style.overflow = "auto";
 }
 
+function carregarSelectLutadores(idSelect){
+  let select = document.querySelector(idSelect);
+  
+  for(let lutador of listaLutadores){
+    let option = document.createElement("option");
+    option.textContent = lutador.nome;
+    option.value = lutador.id;
+    
+    select.appendChild(option);
+  }
+}
+
 // carrega os cards jogadores da index.html
 function carregarLutadores(){
   let conteudo = "";
@@ -81,6 +93,11 @@ function carregarLutadores(){
 
   const main = document.querySelector("main");
   main.innerHTML += conteudo;
+}
+
+function carregarPaginaLuta(){
+  carregarSelectLutadores("#lutador1");
+  carregarSelectLutadores("#lutador2");
 }
 
 // exibe um janela com os detalhes do lutador selecionado
@@ -250,73 +267,83 @@ function deletarLutador(id){
   window.location.href = "index.html";
 }
 
-function iniciarLuta(){
-  document.querySelector("header").style.display = "flex";
+function prepararPlacar(lutador1, lutador2){
+  const lutadores = [lutador1, lutador2];
+  
+  for (let i=0; i<2; i++){
+    const cardNome = document.querySelectorAll(".card-nome");
 
-  document.querySelector("menu").style.display = "none";
+    cardNome[i].textContent = lutadores[i].nome;
+  }
 }
 
-// function iniciarLuta(){
-//     lutador1 = document.querySelector("#lutador1").value;
-//     lutador2 = document.querySelector("#lutador2").value;
+function iniciarLuta(){
+  document.querySelector("header").style.display = "flex";
+  document.querySelector("menu").style.display = "none";
 
-//     document.querySelector("#placar-nome1").textContent = lutador1;
-//     document.querySelector("#placar-nome2").textContent = lutador2;
+  const idLutador1 = document.querySelector("#lutador1").value;
+  const idLutador2 = document.querySelector("#lutador2").value;
 
-//     registro = simularLuta();
+  const lutador1 = listaLutadores.find((lutador) => lutador.id == idLutador1);
+  const lutador2 = listaLutadores.find((lutador) => lutador.id == idLutador2);
 
-//     for(evento of registro){
-//         console.log(evento);
-//     }
-// }
+  prepararPlacar(lutador1, lutador2);
 
-// function simularLuta(){
-//     xEvento = 12;
-//     xLutador1 = 50;
-//     xLutador2 = 50;
+  registro = simularLuta(lutador1, lutador2);
 
-//     let registro = []
-//     for(let i=0; i<3; i++){
-//         round = i+1
+  for(evento of registro){
+    console.log(evento);
+  }
+}
+
+
+function simularLuta(lutador1, lutador2){
+    xEvento = 12;
+    xLutador1 = 50;
+    xLutador2 = 50;
+
+    let registro = []
+    for(let i=0; i<3; i++){
+        round = i+1
         
-//         for(let segundos=0; segundos<120; segundos++){
-//             valorAleatorio1 = Math.random() * 100;
+        for(let segundos=0; segundos<120; segundos++){
+            valorAleatorio1 = Math.random() * 100;
             
-//             if(valorAleatorio1 < xEvento){
-//                 tipoGolpe = sortearTipoGolpe();
-//                 lutadorGolpe = sortearLutadorGolpe(xLutador1);
-//                 registro.push(["round "+round, segundos, tipoGolpe, "lutador"+lutadorGolpe]);
-//             }
-//         }
-//     }
+            if(valorAleatorio1 < xEvento){
+                tipoGolpe = sortearTipoGolpe();
+                lutadorGolpe = sortearLutadorGolpe(xLutador1);
+                registro.push(["round "+round, segundos, tipoGolpe, "lutador"+lutadorGolpe]);
+            }
+        }
+    }
 
-//     return registro;
-// }
+    return registro;
+}
 
-// function sortearTipoGolpe(){
-//     valorAleatorio = Math.random() * 100;
+function sortearTipoGolpe(){
+    valorAleatorio = Math.random() * 100;
 
-//     xSoco = 50;
-//     xChute = xSoco + 44;
-//     xZuera = xChute + 3;
+    xSoco = 50;
+    xChute = xSoco + 44;
+    xZuera = xChute + 3;
 
-//     if(valorAleatorio < xSoco){
-//         return "soco";
-//     }else if(valorAleatorio < xChute){
-//         return "chute";
-//     }else if(valorAleatorio < xZuera){
-//         return "zuera";
-//     }else{
-//         return "especial";
-//     }
-// }
+    if(valorAleatorio < xSoco){
+        return "soco";
+    }else if(valorAleatorio < xChute){
+        return "chute";
+    }else if(valorAleatorio < xZuera){
+        return "zuera";
+    }else{
+        return "especial";
+    }
+}
 
-// function sortearLutadorGolpe(xLutador1){
-//     valorAleatorio = Math.random() * 100;
+function sortearLutadorGolpe(xLutador1){
+    valorAleatorio = Math.random() * 100;
 
-//     if(valorAleatorio < xLutador1){
-//         return 1;
-//     }else{
-//         return 2;
-//     }
-// }
+    if(valorAleatorio < xLutador1){
+        return 1;
+    }else{
+        return 2;
+    }
+}
