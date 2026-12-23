@@ -12,21 +12,21 @@
   <header>
     <article class="lutador-card" id="card-lutador1">
       <div class="div-img-lutador">
-        <img src="img/lutadores/lutador1.png">
+        <img class="img-lutador" src="img/lutadores/lutador1.png">
       </div>
       <div>
         <p class="card-nome">LUTADOR 1</p>
         <p class="card-vida">VIDA: 100%</p>
-        <progress max="100" value="90"></progress>
+        <progress max="100" id="vida-lutador1" value=100></progress>
       </div>
     </article>
     
     <div id="header-centro">
       <p id="titulo">FIGHT SIMULATOR</p>
-      <div id="timer">
-        <p>Round 1</p>
+      <div id="timer-div">
+        <p id="round">Round 1</p>
         <div style="background-color: black; width: 2px;"></div>
-        <p>02 : 00</p>
+        <p id="timer">00 : 00</p>
       </div>
     </div>
 
@@ -34,13 +34,16 @@
       <div>
         <p class="card-nome">LUTADOR 2</p>
         <p class="card-vida">VIDA: 100%</p>
-        <progress max="100" value="99"></progress>
+        <progress max="100" id="vida-lutador2" value=100></progress>
       </div>
       <div class="div-img-lutador">
-        <img src="img/lutadores/lutador1.png">
+        <img class="img-lutador" src="img/lutadores/lutador1.png">
       </div>
     </article>
   </header>
+
+  <main>
+  </main>
   
   <menu>
     <div class="configuracoes-luta">
@@ -56,17 +59,17 @@
         <label id="label-velocidade">Velocidade da animação</label>
 
         <div class="opcoes-velocidade">
-          <input type="radio" name="velocidade" id="vel05" value="0.5">
+          <input type="radio" name="velocidade" id="vel05" value="750">
           <label for="vel05">0.5x</label>
 
-          <input type="radio" name="velocidade" id="vel1" value="1" checked>
+          <input type="radio" name="velocidade" id="vel1" value="500" checked>
           <label for="vel1">1x</label>
 
-          <input type="radio" name="velocidade" id="vel2" value="2">
-          <label for="vel2">2x</label>
+          <input type="radio" name="velocidade" id="vel2" value="150">
+          <label for="vel2">3x</label>
 
-          <input type="radio" name="velocidade" id="vel4" value="4">
-          <label for="vel4">4x</label>
+          <input type="radio" name="velocidade" id="vel4" value="50">
+          <label for="vel4">5x</label>
         </div>
       </fieldset>
 
