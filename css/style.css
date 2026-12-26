@@ -66,6 +66,7 @@ main{
 
 .card-lutador{
   display: flex;
+  margin: 0 auto;
   width: 80%;
   flex-direction: column;
   align-items: center;

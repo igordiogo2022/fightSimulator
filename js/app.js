@@ -257,6 +257,37 @@ function obterDadosFormulario(){
   return {nome, fundo, imagem, ataque, defesa, forca, velocidade, tecnica, peso};
 }
 
+function modoCompacto(){
+  const inputModoCompacto = document.querySelector("#modo-compacto");
+  const main = document.querySelector("main");
+  const tabelas = document.querySelectorAll(".card-lutador table");
+  const lutadoresNomes = document.querySelectorAll(".lutador-nome");
+  
+  if(inputModoCompacto.checked){
+    main.style.padding = "1% 0%";
+    main.style.gridTemplateColumns = "repeat(5, 1fr)";
+    
+    for (tabela of tabelas){
+      tabela.style.fontSize = "12px";
+    }
+
+    for (nome of lutadoresNomes){
+      nome.style.fontSize = "18px";
+    }
+  }else{
+    main.style.padding = "1% 4%";
+    main.style.gridTemplateColumns = "repeat(4, 1fr)";
+    
+    for (tabela of tabelas){
+      tabela.style.fontSize = "15px";
+    }
+
+    for (nome of lutadoresNomes){
+      nome.style.fontSize = "23px";
+    }
+  }
+}
+
 function cadastrarLutador(){
   let lutador = obterDadosFormulario();
   if (!lutador) return;
