@@ -2,35 +2,35 @@ let listaLutadores = JSON.parse(localStorage.getItem("lutadores")||"[]");
 
 const narracoesAcertos = [
   "Sequência de golpes de LUT_ATACANDO.",
-  "Se continuar assim, LUT_DEFEDENDO vai tomar nocaute.",
-  "Surra pra 10, LUT_DEFEDENDO tá tomando sozinho.",
-  "LUT_DEFEDENDO apanhando muito.",
+  "Se continuar assim, LUT_DEFENDENDO vai tomar nocaute.",
+  "Surra pra 10, LUT_DEFENDENDO tá tomando sozinho.",
+  "LUT_DEFENDENDO apanhando muito.",
   "1, 2, 3 socos seguidos de LUT_ATACANDO.",
-  "Traz uma água pra LUT_DEFEDENDO que ele vai precisar.",
-  "LUT_DEFEDENDO virou saco de pancadas, só está apanhando.",
-  "Se o juiz não parar, LUT_DEFEDENDO vai cair de tanto apanhar.",
-  "LUT_DEFEDENDO já apanhou tanto que nem sabe onde está.",
-  "LUT_ATACANDO deve ter brigado com a mulher e tá descontando em LUT_DEFEDENDO.",
-  "Chama a ambulância que desse jeito, LUT_DEFEDENDO não vai aguentar."
+  "Traz uma água pra LUT_DEFENDENDO que ele vai precisar.",
+  "LUT_DEFENDENDO virou saco de pancadas, só está apanhando.",
+  "Se o juiz não parar, LUT_DEFENDENDO vai cair de tanto apanhar.",
+  "LUT_DEFENDENDO já apanhou tanto que nem sabe onde está.",
+  "LUT_ATACANDO deve ter brigado com a mulher e tá descontando em LUT_DEFENDENDO.",
+  "Chama a ambulância que desse jeito, LUT_DEFENDENDO não vai aguentar."
 ];
 
 const narracoesErros = [
   "Alguém dá um óculos para LUT_ATACANDO, tá errando tudo.",
   "LUT_ATACANDO deve tá caçando borboletas, errando tudo.",
-  "LUT_DEFEDENDO parece uma mosca de tão veloz, desvia de tudo.",
-  "Errou um, errou dois, próximo soco errado, LUT_ATACANDO faz um strike."
+  "LUT_DEFENDENDO parece uma mosca de tão veloz, desvia de tudo.",
+  "Errou um, errou dois, errou três... Strike de erros de LUT_ATACANDO."
 ];
 
 const narracoesEspeciais = [
   "UMA VOADORA ESPETACULAR DE LUT_ATACANDO!!!",
   "UM LINDO CRUZADO DE DIREITA DE LUT_ATACANDO!!!",
-  "UM SOCO INCRIVEL QUE FEZ LUT_DEFEDENDO BALANÇAR!!!"
+  "UM SOCO INCRÍVEL QUE FEZ LUT_DEFENDENDO BALANÇAR!!!"
 ];
 
 const narracoesNocaute = [
-  "LUT_DEFEDENDO VAI PRA LONAAAAAAAAAAAAAAAAAAA!!!!",
-  "É 1, É 2, É 3, NOCAUTEEEEEEEEEEEEEEEEE DE LUT_ATACANDO!!!",
-  "LUT_DEFENDENDO DEITOU SEM SONO, É NOCAUTE DE LUT_ATACANDO!!!"
+  "LUT_DEFENDENDO VAI PRA LONAAAAAAAAAAAAAAAAAAA!!!!",
+  "É 1, É 2, É 3... NOCAUTEEEEEEEEEEEEEEEEE DE LUT_ATACANDO!!!",
+  "LUT_DEFENDENDO DEITOU SEM SONO! É NOCAUTE DE LUT_ATACANDO!!!"
 ];
 
 // obtém o proximo id de uma lista
@@ -315,15 +315,22 @@ function prepararPlacar(lutador1, lutador2){
 }
 
 function iniciarLuta(){
+  const idLutador1 = document.querySelector("#lutador1").value;
+  const idLutador2 = document.querySelector("#lutador2").value;
+
+  console.log(idLutador1);
+  
+  if(idLutador1 == idLutador2 || idLutador1 == -1 || idLutador2 == -1){
+    return alert("Seleção de lutadores inválida, tente novamente.");
+  }
+  
   document.querySelector("header").style.display = "flex";
   document.querySelector("main").style.display = "flex";
   document.querySelector("menu").style.display = "none";
 
-  const idLutador1 = document.querySelector("#lutador1").value;
-  const idLutador2 = document.querySelector("#lutador2").value;
-
   const lutador1 = listaLutadores.find((lutador) => lutador.id == idLutador1);
   const lutador2 = listaLutadores.find((lutador) => lutador.id == idLutador2);
+
 
   const velocidade = document.querySelector('input[name="velocidade"]:checked').value;
 
@@ -600,7 +607,7 @@ function narrarEvento(round, nomeLutadorAtacando, nomeLutadorDefendendo, tipo){
   let narracao = lista[valorAleatorio]; 
 
   narracao = narracao.replace("LUT_ATACANDO", nomeLutadorAtacando);
-  narracao = narracao.replace("LUT_DEFEDENDO", nomeLutadorDefendendo);
+  narracao = narracao.replace("LUT_DEFENDENDO", nomeLutadorDefendendo);
 
   divNarracao.textContent = `Round ${round} - ${narracao}`;
   divNarracao.classList.add("evento-narracao");
