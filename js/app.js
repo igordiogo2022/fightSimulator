@@ -28,10 +28,18 @@ const narracoesEspeciais = [
 ];
 
 const narracoesNocaute = [
-  "LUT_DEFENDENDO VAI PRA LONAAAAAAAAAAAAAAAAAAA!!!!",
+  "LUT_DEFENDENDO VAI PRA LOOOOOOOOOOOOOOOOOONAAAAA!!!!",
   "É 1, É 2, É 3... NOCAUTEEEEEEEEEEEEEEEEE DE LUT_ATACANDO!!!",
   "LUT_DEFENDENDO DEITOU SEM SONO! É NOCAUTE DE LUT_ATACANDO!!!"
 ];
+
+const narracoesFimLuta = [
+  "Por decisão dos juízes, LUT_ATACANDO vence!"
+];
+
+const narracoesEmpate = [
+  "Empatou? Como?"
+]
 
 // obtém o proximo id de uma lista
 function proximoId(lista){
@@ -349,8 +357,6 @@ function iniciarLuta(){
   const idLutador1 = document.querySelector("#lutador1").value;
   const idLutador2 = document.querySelector("#lutador2").value;
 
-  console.log(idLutador1);
-  
   if(idLutador1 == idLutador2 || idLutador1 == -1 || idLutador2 == -1){
     return alert("Seleção de lutadores inválida, tente novamente.");
   }
@@ -435,140 +441,38 @@ function rodarPartida(registro, velocidade) {
             evento.lutadorAtacando.nome, 
             evento.lutadorDefendendo.nome, 
             "nocaute");
-
-          clearInterval(intervalo);
+            
+            clearInterval(intervalo);
+            exibirBotoesPosLuta();
+          }
         }
       }
-    }
-
-    if(segundos >= 120 && round == 3){
+      
+      if(segundos >= 120 && round == 3){
+      if (evento.lutadorAtacando.vida > evento.lutadorDefendendo.vida) {
+        narrarEvento(
+          3,
+          evento.lutadorAtacando.nome, 
+          evento.lutadorDefendendo.nome, 
+          "fimLuta");
+      }else if (evento.lutadorAtacando.vida < evento.lutadorDefendendo.vida) {
+        narrarEvento(
+          3,
+          evento.lutadorDefendendo.nome, 
+          evento.lutadorAtacando.nome, 
+          "fimLuta");
+      }else {
+        narrarEvento(
+          3,
+          " ", 
+          " ", 
+          "empate");
+      }
       clearInterval(intervalo);
+      exibirBotoesPosLuta();
     }
 
   }, velocidade);
-}
-
-function simularLuta(lutador1, lutador2){
-  let xEvento = 50;
-  let xEventoLutador1 = calcularChance(lutador1.ataque, lutador2.ataque, 0.3);
-  lutador1.vida = 100;
-  lutador2.vida = 100;
-
-  let registro = []
-  for(let i=0; i<3; i++){
-    round = i+1
-    
-    for(let segundos=1; segundos<120; segundos++){
-      valorAleatorio1 = Math.random() * 100;
-      
-      if(valorAleatorio1 < xEvento){
-        let [lutadorAtacando, lutadorDefendendo] = sortearLutador(xEventoLutador1, lutador1, lutador2);
-        tipoGolpe = sortearTipoGolpe();
-
-        xAcertoGolpe = calcularChance(lutadorAtacando.tecnica, lutadorDefendendo.velocidade, 0.3);
-
-        acertouGolpe = sortearAcertoGolpe(xAcertoGolpe);
-
-        if(acertouGolpe){
-          danoGolpe = (calcularDanoGolpe(
-            tipoGolpe,
-            lutadorAtacando.forca, 
-            lutadorAtacando.peso, 
-            lutadorDefendendo.peso, 
-            lutadorDefendendo.defesa)).toFixed(2);
-        }else{
-          danoGolpe = 0;
-        }
-
-        lutadorDefendendo.vida -= danoGolpe;
-        lutadorDefendendo.vida = Math.max(0, lutadorDefendendo.vida);
-
-        registro.push({
-          round, 
-          segundos, 
-          tipoGolpe, 
-          lutadorAtacando,
-          lutadorDefendendo,
-          vida1: lutador1.vida,
-          vida2: lutador2.vida,
-          acertouGolpe, 
-          dano: danoGolpe});
-
-        
-          if(lutadorDefendendo.vida <= 0){
-            round = 3;
-            segundos = 120;
-          }
-        }
-    }
-  }
-
-  return registro;
-}
-
-function calcularChance(atributo1, atributo2, K) {
-  const diferenca = atributo1 - atributo2;
-
-  let x = 50 + diferenca * K;
-
-  return (x);
-}
-
-function sortearLutador(xLutador1, lutador1, lutador2) {
-  valorAleatorio = Math.random() * 100;
-
-  if(valorAleatorio < xLutador1){
-    return [lutador1, lutador2];
-  }else{
-    return [lutador2, lutador1];
-  }
-}
-
-function sortearTipoGolpe() {
-  valorAleatorio = Math.random() * 100;
-
-  xSoco = 78.94;
-  xChute = xSoco + 17.54;
-  xEspecial = xChute + 3.51;
-
-  if(valorAleatorio < xSoco){
-    return "soco";
-  }else if(valorAleatorio < xChute){
-    return "chute";
-  }else if(valorAleatorio < xEspecial){
-    return "especial";
-  }else{
-    return "zuera";
-  }
-}
-
-function sortearAcertoGolpe(xAcertoGolpe) {
-  valorAleatorio = Math.random() * 100;
-
-  if(valorAleatorio < xAcertoGolpe){
-    return true;
-  }else{
-    return false;
-  }
-}
-
-function calcularDanoGolpe(golpe, forca, pesoAtacante, pesoDefensor, defesa){
-  let forcaDoGolpe = forca * 0.5 + pesoAtacante * 0.5;
-  let resistencia = defesa * 0.5 + pesoDefensor * 0.5;
-
-  let diferenca = (forcaDoGolpe - resistencia) * 0.05;
-
-  let multiplicadorDano = Math.max(0.7, Math.min(1.3, 1 + diferenca * 0.2));
-
-  if(golpe == "soco"){
-    return 1 * multiplicadorDano;
-  }else if(golpe == "chute"){
-    return 3 * multiplicadorDano;
-  }else if(golpe == "especial"){
-    return 10 * multiplicadorDano;
-  }else {
-    return 30;
-  }
 }
 
 function testesBalanceamento(qtdTestes, lutador1, lutador2){
@@ -618,7 +522,7 @@ function testesBalanceamento(qtdTestes, lutador1, lutador2){
 function narrarEvento(round, nomeLutadorAtacando, nomeLutadorDefendendo, tipo){
   const main = document.querySelector("main");
   const divNarracao = document.createElement("div");
-
+  
   if(tipo == true){
     lista = narracoesAcertos;
   }else if(tipo == false){
@@ -631,17 +535,49 @@ function narrarEvento(round, nomeLutadorAtacando, nomeLutadorDefendendo, tipo){
     lista = narracoesNocaute;
     divNarracao.classList.add("narracao-especial");
     divNarracao.style.backgroundColor =  "#ff8800";
+  }else if(tipo == "fimLuta"){
+    lista = narracoesFimLuta;
+    divNarracao.classList.add("narracao-especial");
+    divNarracao.style.backgroundColor =  "#0051ff";
+  }else if(tipo == "empate") {
+    lista = narracoesEmpate;
+    divNarracao.classList.add("narracao-especial");
+    divNarracao.style.backgroundColor =  "#0051ff";
   }
-
+  
   let valorAleatorio = Math.floor(Math.random() * lista.length);
-
+  
   let narracao = lista[valorAleatorio]; 
-
+  
   narracao = narracao.replace("LUT_ATACANDO", nomeLutadorAtacando);
   narracao = narracao.replace("LUT_DEFENDENDO", nomeLutadorDefendendo);
-
+  
   divNarracao.textContent = `Round ${round} - ${narracao}`;
   divNarracao.classList.add("evento-narracao");
-
+  
   main.appendChild(divNarracao);
+}
+
+function exibirBotoesPosLuta() {
+  const main = document.querySelector("main");
+  const navBotoes = document.querySelector("#main-botoes");
+
+  navBotoes.style.display = "flex";
+  main.appendChild(navBotoes);
+}
+
+function exibirMenuLuta() {
+  document.querySelector("header").style.display = "none";
+  document.querySelector("main").style.display = "none";
+  document.querySelector("#main-botoes").style.display = "none";
+  document.querySelector("menu").style.display = "flex";
+  limparNarracoes();
+}
+
+function limparNarracoes() {
+  const listaEventos = document.querySelectorAll(".evento-narracao");
+
+  for (let evento of listaEventos){
+    evento.remove();
+  }
 }

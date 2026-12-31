@@ -44,6 +44,10 @@
 
   <main>
   </main>
+  <nav id="main-botoes">
+    <a href="index.html" class="bt-voltar botao"><i class="fa-solid fa-house"></i> Home</a>
+    <button class="botao" id="bt-nova-luta" onclick="exibirMenuLuta()"><i class="fa-solid fa-plus"></i> Nova Luta</button>
+  </nav>
   
   <menu>
     <div class="configuracoes-luta">
@@ -62,13 +66,13 @@
           <input type="radio" name="velocidade" id="vel05" value="750">
           <label for="vel05">0.5x</label>
 
-          <input type="radio" name="velocidade" id="vel1" value="500" checked>
+          <input type="radio" name="velocidade" id="vel1" value="500">
           <label for="vel1">1x</label>
 
           <input type="radio" name="velocidade" id="vel2" value="150">
           <label for="vel2">3x</label>
 
-          <input type="radio" name="velocidade" id="vel4" value="50">
+          <input type="radio" name="velocidade" id="vel4" value="50" checked>
           <label for="vel4">5x</label>
         </div>
       </fieldset>
@@ -82,13 +86,13 @@
     </div>
 
     <nav class="acoes-luta">
-      <a href="index.html" id="bt-voltar"><i class="fa-solid fa-house"></i> Home</a>
-
-      <button id="bt-iniciar" onclick="iniciarLuta()">Iniciar luta <i class="fa-solid fa-play"></i></button>
+      <a href="index.html" class="bt-voltar botao"><i class="fa-solid fa-house"></i> Home</a>
+      <button id="bt-iniciar" class="botao" onclick="iniciarLuta()">Iniciar luta <i class="fa-solid fa-play"></i></button>
     </nav>
   </menu>
 
   <script src="https://kit.fontawesome.com/3802d20ec1.js" crossorigin="anonymous"></script>
+  <script src="js/simulacao.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -22,3 +22,9 @@ body{
   background-color: var(--cor1);
   background-position-x: center;
 }
+
+@media (max-width: 500px) {
+  body {
+    display: none;
+  }
+}

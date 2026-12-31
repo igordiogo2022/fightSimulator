@@ -142,6 +142,16 @@ main {
   -webkit-text-fill-color: #ffffff;
 }
 
+#main-botoes {
+  display: none;
+  justify-content: space-around;
+  width: 100%;
+}
+
+#bt-nova-luta {
+  background: linear-gradient(#0059ff, #042c9c);  
+}
+
 menu { 
   display: flex;
   align-items: center;
@@ -222,7 +232,7 @@ option {
   color: var(--cor5);
 }
 
-#bt-voltar, #bt-iniciar{
+.botao{
   border: 0;
   border-radius: 6px;
   color: var(--cor5);
@@ -238,7 +248,7 @@ option {
   letter-spacing: 1px;
 }
 
-#bt-voltar {
+.bt-voltar {
   background: linear-gradient(var(--cor3), #a16c00);
 }
 
